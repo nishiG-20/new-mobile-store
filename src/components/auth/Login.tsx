@@ -86,21 +86,34 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
           }}
         >
           <Paper
-            elevation={3}
+            elevation={6}
             sx={{
-              padding: 4,
+              padding: 5,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               width: '100%',
+              borderRadius: 3,
+              background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
             }}
           >
-            <Typography component="h1" variant="h4" gutterBottom>
-              📱 Mobile Store
-            </Typography>
-            <Typography component="h2" variant="h5" sx={{ mb: 3 }}>
-              Sign In
-            </Typography>
+            <Box sx={{ textAlign: 'center', mb: 4 }}>
+              <Typography component="h1" variant="h3" fontWeight="bold" sx={{ 
+                background: 'linear-gradient(45deg, #1976d2, #42a5f5)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                mb: 1
+              }}>
+                📱 Mobile Store
+              </Typography>
+              <Typography component="h2" variant="h5" color="text.secondary" sx={{ fontWeight: 500 }}>
+                Welcome Back
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                Sign in to access your mobile shopping experience
+              </Typography>
+            </Box>
 
             {error && (
               <Alert severity="error" sx={{ width: '100%', mb: 2 }}>

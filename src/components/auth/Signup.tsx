@@ -125,21 +125,34 @@ const Signup: React.FC<SignupProps> = ({ onLogin }) => {
           }}
         >
           <Paper
-            elevation={3}
+            elevation={6}
             sx={{
-              padding: 4,
+              padding: 5,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               width: '100%',
+              borderRadius: 3,
+              background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
             }}
           >
-            <Typography component="h1" variant="h4" gutterBottom>
-              📱 Mobile Store
-            </Typography>
-            <Typography component="h2" variant="h5" sx={{ mb: 3 }}>
-              Create Account
-            </Typography>
+            <Box sx={{ textAlign: 'center', mb: 4 }}>
+              <Typography component="h1" variant="h3" fontWeight="bold" sx={{ 
+                background: 'linear-gradient(45deg, #1976d2, #42a5f5)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                mb: 1
+              }}>
+                📱 Mobile Store
+              </Typography>
+              <Typography component="h2" variant="h5" color="text.secondary" sx={{ fontWeight: 500 }}>
+                Create Your Account
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                Join us to explore the latest mobile phones
+              </Typography>
+            </Box>
 
             {error && (
               <Alert severity="error" sx={{ width: '100%', mb: 2 }}>

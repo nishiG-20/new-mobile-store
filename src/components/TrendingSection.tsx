@@ -25,109 +25,182 @@ import {
 import { motion } from 'framer-motion';
 
 interface TrendingMobile {
-  id: string;
-  name: string;
+  id: number;
   brand: string;
+  model: string;
   price: number;
-  originalPrice?: number;
+  ram: string;
+  storage: string;
+  camera: {
+    rear: string;
+    front: string;
+  };
+  battery: string;
+  display: string;
+  os: string;
+  connectivity: string[];
   image: string;
-  rating: number;
-  reviews: number;
+  rating?: number;
+  reviews?: number;
+  originalPrice?: number;
   trendingRank: number;
   features: string[];
   isNew?: boolean;
   isOnSale?: boolean;
-  isFavorite?: boolean;
 }
 
-const TrendingSection = ()=> {
-  const [trendingMobiles, setTrendingMobiles] = useState<TrendingMobile[]>([]);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+interface User {
+  id: string;
+  email: string;
+  role: 'admin' | 'user';
+  name: string;
+}
 
-  // Mock data for trending mobiles
-  useEffect(() => {
-    const mockTrendingData: TrendingMobile[] = [
-      {
-        id: '1',
-        name: 'iPhone 15 Pro Max',
-        brand: 'Apple',
-        price: 1199,
-        originalPrice: 1299,
-        image: 'https://via.placeholder.com/300x400?text=iPhone+15+Pro+Max',
-        rating: 4.8,
-        reviews: 2847,
-        trendingRank: 1,
-        features: ['A17 Pro Chip', '48MP Camera', '5G', 'Titanium Build'],
-        isNew: true,
-        isOnSale: true,
-      },
-      {
-        id: '2',
-        name: 'Samsung Galaxy S24 Ultra',
-        brand: 'Samsung',
-        price: 1099,
-        image: 'https://via.placeholder.com/300x400?text=Galaxy+S24+Ultra',
-        rating: 4.7,
-        reviews: 1923,
-        trendingRank: 2,
-        features: ['S Pen', '200MP Camera', '120Hz AMOLED', 'AI Features'],
-        isNew: false,
-      },
-      {
-        id: '3',
-        name: 'Google Pixel 8 Pro',
-        brand: 'Google',
-        price: 899,
-        originalPrice: 999,
-        image: 'https://via.placeholder.com/300x400?text=Pixel+8+Pro',
-        rating: 4.6,
-        reviews: 1456,
-        trendingRank: 3,
-        features: ['Tensor G3', 'Magic Eraser', 'Pure Android', '50MP Camera'],
-        isOnSale: true,
-      },
-      {
-        id: '4',
-        name: 'OnePlus 12',
-        brand: 'OnePlus',
-        price: 799,
-        image: 'https://via.placeholder.com/300x400?text=OnePlus+12',
-        rating: 4.5,
-        reviews: 987,
-        trendingRank: 4,
-        features: ['Snapdragon 8 Gen 3', '100W Charging', 'Hasselblad Camera', '120Hz'],
-      },
-      {
-        id: '5',
-        name: 'Xiaomi 14 Ultra',
-        brand: 'Xiaomi',
-        price: 699,
-        image: 'https://via.placeholder.com/300x400?text=Xiaomi+14+Ultra',
-        rating: 4.4,
-        reviews: 743,
-        trendingRank: 5,
-        features: ['Leica Camera', 'Snapdragon 8 Gen 3', '90W Charging', 'MIUI 15'],
-        isNew: true,
-      },
-      {
-        id: '6',
-        name: 'iPhone 14',
-        brand: 'Apple',
-        price: 599,
-        originalPrice: 799,
-        image: 'https://via.placeholder.com/300x400?text=iPhone+14',
-        rating: 4.3,
-        reviews: 3421,
-        trendingRank: 6,
-        features: ['A15 Bionic', 'Dual Camera', 'Face ID', 'iOS 17'],
-        isOnSale: true,
-      },
-    ];
+interface TrendingSectionProps {
+  user?: User;
+}
 
-    setTrendingMobiles(mockTrendingData);
-  }, []);
+const TrendingSection = ({ user }: TrendingSectionProps) => {
+  const [trendingMobiles, setTrendingMobiles] = useState<TrendingMobile[]>([
+    {
+        "id": 1,
+        "brand": "Apple",
+        "model": "iPhone 15 Pro",
+        "price": 999,
+        "ram": "8GB",
+        "storage": "256GB",
+        "camera": {
+            "rear": "48MP + 12MP + 12MP",
+            "front": "12MP"
+        },
+        "battery": "3274mAh",
+        "display": "6.1-inch OLED",
+        "os": "iOS 17",
+        "connectivity": ["5G", "WiFi 6E", "Bluetooth 5.3", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/0/q/d/-original-imagtc4hzawdcp4g.jpeg?q=70",
+        "rating": 4.8,
+        "reviews": 2847,
+        "originalPrice": 1199,
+        "trendingRank": 1,
+        "features": ["A17 Pro Chip", "48MP Camera", "5G", "Titanium Build"],
+        "isNew": true,
+        "isOnSale": true
+    },
+    {
+        "id": 2,
+        "brand": "Samsung",
+        "model": "Galaxy S24 Ultra",
+        "price": 1199,
+        "ram": "12GB",
+        "storage": "512GB",
+        "camera": {
+            "rear": "200MP + 12MP + 10MP + 10MP",
+            "front": "40MP"
+        },
+        "battery": "5000mAh",
+        "display": "6.8-inch AMOLED",
+        "os": "Android 14",
+        "connectivity": ["5G", "WiFi 7", "Bluetooth 5.3", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/y/e/8/-original-imahyvntxfrpuw6g.jpeg?q=70",
+        "rating": 4.7,
+        "reviews": 1923,
+        "trendingRank": 2,
+        "features": ["S Pen", "200MP Camera", "120Hz AMOLED", "AI Features"],
+        "isNew": false
+    },
+    {
+        "id": 5,
+        "brand": "Google",
+        "model": "Pixel 8",
+        "price": 699,
+        "ram": "8GB",
+        "storage": "128GB",
+        "camera": {
+            "rear": "50MP + 12MP",
+            "front": "10.5MP"
+        },
+        "battery": "4575mAh",
+        "display": "6.2-inch OLED",
+        "os": "Android 14",
+        "connectivity": ["5G", "WiFi 6E", "Bluetooth 5.3", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/e/y/x/-original-imagtwh5zrcy9hfj.jpeg?q=70",
+        "rating": 4.6,
+        "reviews": 1456,
+        "originalPrice": 799,
+        "trendingRank": 3,
+        "features": ["Tensor G3", "Magic Eraser", "Pure Android", "50MP Camera"],
+        "isOnSale": true
+    },
+    {
+        "id": 3,
+        "brand": "OnePlus",
+        "model": "OnePlus 12",
+        "price": 799,
+        "ram": "16GB",
+        "storage": "256GB",
+        "camera": {
+            "rear": "50MP + 48MP + 32MP",
+            "front": "32MP"
+        },
+        "battery": "5400mAh",
+        "display": "6.7-inch AMOLED",
+        "os": "Android 14",
+        "connectivity": ["5G", "WiFi 6", "Bluetooth 5.2", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/v/s/q/12-cph2573-oneplus-original-imahf4hgzskrnmz2.jpeg?q=70",
+        "rating": 4.5,
+        "reviews": 987,
+        "trendingRank": 4,
+        "features": ["Snapdragon 8 Gen 3", "100W Charging", "Hasselblad Camera", "120Hz"]
+    },
+    {
+        "id": 4,
+        "brand": "Xiaomi",
+        "model": "Redmi Note 13 Pro",
+        "price": 349,
+        "ram": "8GB",
+        "storage": "128GB",
+        "camera": {
+            "rear": "200MP + 8MP + 2MP",
+            "front": "16MP"
+        },
+        "battery": "5000mAh",
+        "display": "6.67-inch AMOLED",
+        "os": "Android 13",
+        "connectivity": ["5G", "WiFi 5", "Bluetooth 5.1", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/p/8/i/-original-imagwu89u7fgsq4b.jpeg?q=70",
+        "rating": 4.4,
+        "reviews": 743,
+        "trendingRank": 5,
+        "features": ["200MP Camera", "120Hz AMOLED", "5000mAh Battery", "Fast Charging"],
+        "isNew": true
+    },
+    {
+        "id": 8,
+        "brand": "Vivo",
+        "model": "Vivo X100 Pro",
+        "price": 1099,
+        "ram": "16GB",
+        "storage": "512GB",
+        "camera": {
+            "rear": "50MP + 50MP + 64MP",
+            "front": "32MP"
+        },
+        "battery": "5400mAh",
+        "display": "6.78-inch AMOLED",
+        "os": "Android 14",
+        "connectivity": ["5G", "WiFi 6E", "Bluetooth 5.3", "NFC"],
+        "image": "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/f/m/s/-original-imagwyhjdvhyujhg.jpeg?q=70",
+        "rating": 4.3,
+        "reviews": 3421,
+        "originalPrice": 1199,
+        "trendingRank": 6,
+        "features": ["Professional Photography", "Zeiss Optics", "120Hz Display", "Fast Charging"],
+        "isOnSale": true
+    }
+  ]);
+  const [favorites, setFavorites] = useState<Set<number>>(new Set());
 
-  const toggleFavorite = (mobileId: string) => {
+  const toggleFavorite = (mobileId: number) => {
     setFavorites(prev => {
       const newFavorites = new Set(prev);
       if (newFavorites.has(mobileId)) {
@@ -141,7 +214,7 @@ const TrendingSection = ()=> {
 
   const handleAddToCart = (mobile: TrendingMobile) => {
     // Add to cart logic here
-    console.log('Added to cart:', mobile.name);
+    console.log('Added to cart:', `${mobile.brand} ${mobile.model}`);
   };
 
   const containerVariants = {
@@ -285,19 +358,21 @@ const TrendingSection = ()=> {
                     component="img"
                     sx={{
                       height: 250,
-                      objectFit: 'cover',
+                      objectFit: 'contain',
+                      backgroundColor: '#f5f5f5',
+                      p: 1,
                     }}
                     image={mobile.image}
-                    alt={mobile.name}
+                    alt={`${mobile.brand} ${mobile.model}`}
                   />
 
                   <CardContent sx={{ flexGrow: 1, p: 2 }}>
                     <Typography gutterBottom variant="h6" component="h2" fontWeight="bold">
-                      {mobile.name}
+                      {mobile.brand} {mobile.model}
                     </Typography>
                     
                     <Typography variant="body2" color="text.secondary" gutterBottom>
-                      {mobile.brand}
+                      {mobile.ram} RAM, {mobile.storage} Storage
                     </Typography>
 
                     <Box display="flex" alignItems="center" gap={1} mb={1}>
@@ -352,14 +427,16 @@ const TrendingSection = ()=> {
                           <CompareArrows />
                         </IconButton>
                       </Box>
-                      <Button
-                        variant="contained"
-                        size="small"
-                        startIcon={<ShoppingCart />}
-                        onClick={() => handleAddToCart(mobile)}
-                      >
-                        Add to Cart
-                      </Button>
+                      {user?.role !== 'admin' && (
+                        <Button
+                          variant="contained"
+                          size="small"
+                          startIcon={<ShoppingCart />}
+                          onClick={() => handleAddToCart(mobile)}
+                        >
+                          Add to Cart
+                        </Button>
+                      )}
                     </Box>
                   </CardContent>
                 </Card>

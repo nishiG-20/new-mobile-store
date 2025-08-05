@@ -27,22 +27,68 @@ const SearchPage= () => {
   return (
     <Container maxWidth="md">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <Paper elevation={3} style={{ padding: '20px', marginTop: '20px' }}>
-          <Typography variant="h4" component="h1" gutterBottom>
-            Search for Mobiles
-          </Typography>
-          <Box display="flex" alignItems="center" gap={2}>
+        <Paper elevation={6} sx={{ 
+          p: 4, 
+          borderRadius: 3,
+          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)'
+        }}>
+          <Box sx={{ textAlign: 'center', mb: 4 }}>
+            <Typography variant="h4" component="h1" fontWeight="bold" sx={{ 
+              background: 'linear-gradient(45deg, #1976d2, #42a5f5)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              mb: 1
+            }}>
+              🔍 Smart Mobile Search
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              Find your perfect phone using our intelligent search or voice assistant
+            </Typography>
+          </Box>
+          
+          <Box sx={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: 2,
+            p: 2,
+            backgroundColor: '#f5f5f5',
+            borderRadius: 2,
+            mb: 3
+          }}>
             <TextField
               fullWidth
               variant="outlined"
-              label="Type your query or ask"
+              label="Search for phones, brands, features..."
               value={query}
               onChange={(e:any) => setQuery(e.target.value)}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  backgroundColor: 'white',
+                  borderRadius: 2
+                }
+              }}
             />
-            <IconButton color="primary" onClick={handleVoiceInput}>
+            <IconButton 
+              color="primary" 
+              onClick={handleVoiceInput}
+              sx={{
+                backgroundColor: 'primary.main',
+                color: 'white',
+                '&:hover': {
+                  backgroundColor: 'primary.dark'
+                }
+              }}
+            >
               <Mic />
             </IconButton>
-            <Button variant="contained" color="primary" onClick={handleSearch}>
+            <Button 
+              variant="contained" 
+              color="primary" 
+              onClick={handleSearch}
+              size="large"
+              sx={{ px: 4 }}
+            >
               Search
             </Button>
           </Box>

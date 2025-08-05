@@ -44,7 +44,7 @@ const Dashboard = ({ user }: DashboardProps) => {
     },
     {
       title: 'Search & Voice Assistant',
-      description: 'Use advanced search and voice commands to find products',
+      description: 'Advanced search and voice commands',
       icon: <Search fontSize="large" />,
       path: '/search',
       color: '#2e7d32',
@@ -68,7 +68,7 @@ const Dashboard = ({ user }: DashboardProps) => {
   const userFeatures = [
     {
       title: 'Search Phones',
-      description: 'Find your perfect phone using our smart search or voice assistant',
+      description: 'Smart search and voice assistant',
       icon: <Search fontSize="large" />,
       path: '/search',
       color: '#1976d2',

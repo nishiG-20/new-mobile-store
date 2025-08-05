@@ -19,6 +19,7 @@ import {
   ListItemIcon,
   ListItemText,
   Divider,
+  Badge,
 } from '@mui/material';
 import {
   Menu as MenuIcon,
@@ -30,7 +31,10 @@ import {
   Dashboard,
   DarkMode,
   LightMode,
+  ShoppingCart,
 } from '@mui/icons-material';
+import { useAppSelector } from '../store/hooks';
+import { selectCartItemsCount } from '../store/selectors/cartSelectors';
 
 interface User {
   id: string;
@@ -53,6 +57,9 @@ const Navbar = ({ user, onLogout, isDarkMode, onToggleTheme }: NavbarProps) => {
   const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  
+  // Only get cart count for normal users, not admins
+  const cartItemsCount = useAppSelector(selectCartItemsCount);
 
   const handleUserMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -109,6 +116,23 @@ const Navbar = ({ user, onLogout, isDarkMode, onToggleTheme }: NavbarProps) => {
             </ListItemButton>
           </ListItem>
         ))}
+        {user.role === 'user' && (
+          <ListItem disablePadding>
+            <ListItemButton
+              component={Link}
+              to="/cart"
+              onClick={() => setMobileDrawerOpen(false)}
+              selected={location.pathname === '/cart'}
+            >
+              <ListItemIcon>
+                <Badge badgeContent={cartItemsCount} color="secondary">
+                  <ShoppingCart />
+                </Badge>
+              </ListItemIcon>
+              <ListItemText primary="Shopping Cart" />
+            </ListItemButton>
+          </ListItem>
+        )}
       </List>
       <Divider />
       <List>
@@ -192,6 +216,26 @@ const Navbar = ({ user, onLogout, isDarkMode, onToggleTheme }: NavbarProps) => {
               <Typography variant="body2" sx={{ mr: 2 }}>
                 Welcome, {user.name}
               </Typography>
+            )}
+            {/* Cart icon for users only */}
+            {user.role === 'user' && (
+              <IconButton
+                color="inherit"
+                component={Link}
+                to="/cart"
+                sx={{ 
+                  mr: 1,
+                  backgroundColor: location.pathname === '/cart' ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
+                  '&:hover': {
+                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                  },
+                }}
+                title="Shopping Cart"
+              >
+                <Badge badgeContent={cartItemsCount} color="secondary">
+                  <ShoppingCart />
+                </Badge>
+              </IconButton>
             )}
             <IconButton
               color="inherit"

@@ -15,6 +15,8 @@ import {
 import Grid from '@mui/material/GridLegacy';
 import { Favorite, FavoriteBorder, ShoppingCart, Share, CompareArrows } from '@mui/icons-material';
 import { motion } from 'framer-motion';
+import { useAppDispatch } from '../store/hooks';
+import { addToCart } from '../store/slices/cartSlice';
 
 interface Mobile {
   id: number;
@@ -49,6 +51,7 @@ interface MobilesListProps {
 }
 
 const MobilesList = ({ user }: MobilesListProps) => {
+  const dispatch = useAppDispatch();
   const [mobiles] = useState<Mobile[]>([
     {
         "id": 1,
@@ -406,8 +409,10 @@ const MobilesList = ({ user }: MobilesListProps) => {
   };
 
   const handleAddToCart = (mobile: Mobile) => {
-    // Add to cart logic here
-    console.log('Added to cart:', mobile.model);
+    if (user?.role === 'user') {
+      dispatch(addToCart(mobile));
+      console.log('Added to cart:', mobile.model);
+    }
   };
 
   const containerVariants = {

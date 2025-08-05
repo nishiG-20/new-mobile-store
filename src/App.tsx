@@ -1,8 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { AnimatePresence } from 'framer-motion';
+import { Provider } from 'react-redux';
+
+// Redux
+import { store } from './store';
+import { useAppDispatch, useAppSelector } from './store/hooks';
+import { initializeAuth, loginSuccess, logout, User } from './store/slices/authSlice';
+import { initializeTheme, toggleTheme } from './store/slices/themeSlice';
+import { setUserId, clearUserSession } from './store/slices/cartSlice';
 
 // Components
 import Navbar from './components/Navbar';
@@ -14,14 +22,7 @@ import SearchPage from './components/SearchPage';
 import AdminPanel from './components/admin/AdminPanel';
 import MobilesList from './components/MobilesList';
 import TrendingSection from './components/TrendingSection';
-
-// Types
-interface User {
-  id: string;
-  email: string;
-  role: 'admin' | 'user';
-  name: string;
-}
+import Cart from './components/Cart';
 
 const createAppTheme = (isDarkMode: boolean) => createTheme({
   palette: {
@@ -116,41 +117,37 @@ const createAppTheme = (isDarkMode: boolean) => createTheme({
   },
 });
 
-function App() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode
+function AppContent() {
+  const dispatch = useAppDispatch();
+  
+  useEffect(() => {
+    dispatch(initializeAuth());
+    dispatch(initializeTheme());
+  }, [dispatch]);
+  
+  const user = useAppSelector((state) => state.auth.user);
+  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const isDarkMode = useAppSelector((state) => state.theme.isDarkMode);
+  const loading = useAppSelector((state) => state.auth.loading);
 
   useEffect(() => {
-    // Check for existing user session and theme preference
-    const savedUser = localStorage.getItem('user');
-    const savedTheme = localStorage.getItem('darkMode');
-    
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
+    if (user) {
+      dispatch(setUserId(user.id));
+    } else {
+      dispatch(clearUserSession());
     }
-    
-    if (savedTheme !== null) {
-      setIsDarkMode(JSON.parse(savedTheme));
-    }
-    
-    setLoading(false);
-  }, []);
+  }, [user, dispatch]);
 
   const handleLogin = (userData: User) => {
-    setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
+    dispatch(loginSuccess(userData));
   };
 
   const handleLogout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
+    dispatch(logout());
   };
 
-  const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    localStorage.setItem('darkMode', JSON.stringify(newTheme));
+  const handleToggleTheme = () => {
+    dispatch(toggleTheme());
   };
 
   const theme = createAppTheme(isDarkMode);
@@ -168,37 +165,42 @@ function App() {
       <CssBaseline />
       <Router>
         <div className="App" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-          {user && <Navbar user={user} onLogout={handleLogout} isDarkMode={isDarkMode} onToggleTheme={toggleTheme} />}
-          
+          {isAuthenticated && user && <Navbar user={user} onLogout={handleLogout} isDarkMode={isDarkMode} onToggleTheme={handleToggleTheme} />}
           <main style={{ flex: 1 }}>
             <AnimatePresence mode="wait">
               <Routes>
-                {!user ? (
+                {!isAuthenticated ? (
                   <>
                     <Route path="/login" element={<Login onLogin={handleLogin} />} />
                     <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
                     <Route path="*" element={<Navigate to="/login" replace />} />
                   </>
-                ) : (
+                ) : user ? (
                   <>
                     <Route path="/" element={<Dashboard user={user} />} />
                     <Route path="/search" element={<SearchPage />} />
-                    <Route path="/mobiles" element={<MobilesList />} />
-                    <Route path="/trending" element={<TrendingSection />} />
-                    {user.role === 'admin' && (
-                      <Route path="/admin" element={<AdminPanel />} />
-                    )}
+                    <Route path="/mobiles" element={<MobilesList user={user} />} />
+                    <Route path="/trending" element={<TrendingSection user={user} />} />
+                    {user.role === 'user' && <Route path="/cart" element={<Cart user={user} />} />}
+                    {user.role === 'admin' && <Route path="/admin" element={<AdminPanel />} />}
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </>
-                )}
+                ) : null}
               </Routes>
             </AnimatePresence>
           </main>
-          
-          {user && <Footer />}
+          {isAuthenticated && <Footer />}
         </div>
       </Router>
     </ThemeProvider>
+  );
+}
+
+function App() {
+  return (
+    <Provider store={store}>
+      <AppContent />
+    </Provider>
   );
 }
 

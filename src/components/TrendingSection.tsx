@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Container,
   Card,
@@ -61,7 +61,7 @@ interface TrendingSectionProps {
 }
 
 const TrendingSection = ({ user }: TrendingSectionProps) => {
-  const [trendingMobiles, setTrendingMobiles] = useState<TrendingMobile[]>([
+  const [trendingMobiles] = useState<TrendingMobile[]>([
     {
         "id": 1,
         "brand": "Apple",
@@ -249,7 +249,9 @@ const TrendingSection = ({ user }: TrendingSectionProps) => {
             sx={{
               p: 4,
               mb: 4,
-              background: 'linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, #bb86fc 0%, #03dac6 100%)'
+                : 'linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%)',
               color: 'white',
               textAlign: 'center',
             }}

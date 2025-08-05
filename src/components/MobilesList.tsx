@@ -49,7 +49,7 @@ interface MobilesListProps {
 }
 
 const MobilesList = ({ user }: MobilesListProps) => {
-  const [mobiles, setMobiles] = useState<Mobile[]>([
+  const [mobiles] = useState<Mobile[]>([
     {
         "id": 1,
         "brand": "Apple",
@@ -442,7 +442,9 @@ const MobilesList = ({ user }: MobilesListProps) => {
             sx={{
               p: 4,
               mb: 4,
-              background: 'linear-gradient(135deg, #3f51b5 0%, #1a237e 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, #bb86fc 0%, #03dac6 100%)'
+                : 'linear-gradient(135deg, #3f51b5 0%, #1a237e 100%)',
               color: 'white',
               textAlign: 'center',
             }}

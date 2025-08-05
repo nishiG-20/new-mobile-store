@@ -28,6 +28,8 @@ import {
   AdminPanelSettings,
   Logout,
   Dashboard,
+  DarkMode,
+  LightMode,
 } from '@mui/icons-material';
 
 interface User {
@@ -40,9 +42,11 @@ interface User {
 interface NavbarProps {
   user: User;
   onLogout: () => void;
+  isDarkMode: boolean;
+  onToggleTheme: () => void;
 }
 
-const Navbar = ({ user, onLogout }:NavbarProps) => {
+const Navbar = ({ user, onLogout, isDarkMode, onToggleTheme }: NavbarProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const navigate = useNavigate();
@@ -108,6 +112,14 @@ const Navbar = ({ user, onLogout }:NavbarProps) => {
       </List>
       <Divider />
       <List>
+        <ListItem disablePadding>
+          <ListItemButton onClick={onToggleTheme}>
+            <ListItemIcon>
+              {isDarkMode ? <LightMode /> : <DarkMode />}
+            </ListItemIcon>
+            <ListItemText primary={isDarkMode ? 'Light Mode' : 'Dark Mode'} />
+          </ListItemButton>
+        </ListItem>
         <ListItem disablePadding>
           <ListItemButton onClick={handleLogout}>
             <ListItemIcon>
@@ -181,6 +193,14 @@ const Navbar = ({ user, onLogout }:NavbarProps) => {
                 Welcome, {user.name}
               </Typography>
             )}
+            <IconButton
+              color="inherit"
+              onClick={onToggleTheme}
+              sx={{ mr: 1 }}
+              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {isDarkMode ? <LightMode /> : <DarkMode />}
+            </IconButton>
             <IconButton
               size="large"
               aria-label="account of current user"

@@ -30,7 +30,9 @@ const SearchPage= () => {
         <Paper elevation={6} sx={{ 
           p: 4, 
           borderRadius: 3,
-          background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+          background: (theme) => theme.palette.mode === 'dark'
+            ? 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)'
+            : 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)'
         }}>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
@@ -52,7 +54,7 @@ const SearchPage= () => {
             alignItems: 'center', 
             gap: 2,
             p: 2,
-            backgroundColor: '#f5f5f5',
+            backgroundColor: (theme) => theme.palette.mode === 'dark' ? '#2a2a2a' : '#f5f5f5',
             borderRadius: 2,
             mb: 3
           }}>
@@ -64,7 +66,7 @@ const SearchPage= () => {
               onChange={(e:any) => setQuery(e.target.value)}
               sx={{
                 '& .MuiOutlinedInput-root': {
-                  backgroundColor: 'white',
+                  backgroundColor: (theme) => theme.palette.mode === 'dark' ? '#1a1a1a' : 'white',
                   borderRadius: 2
                 }
               }}

@@ -133,7 +133,9 @@ const Signup: React.FC<SignupProps> = ({ onLogin }) => {
               alignItems: 'center',
               width: '100%',
               borderRadius: 3,
-              background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)'
+                : 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
               boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
             }}
           >

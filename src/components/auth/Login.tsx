@@ -94,7 +94,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               alignItems: 'center',
               width: '100%',
               borderRadius: 3,
-              background: 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)'
+                : 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)',
               boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
             }}
           >
@@ -191,7 +193,14 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               </Box>
             </Box>
 
-            <Box sx={{ mt: 3, p: 2, backgroundColor: '#f5f5f5', borderRadius: 1, width: '100%' }}>
+            <Box sx={{ 
+              mt: 3, 
+              p: 2, 
+              backgroundColor: (theme) => theme.palette.mode === 'dark' ? '#2a2a2a' : '#f5f5f5', 
+              borderRadius: 1, 
+              width: '100%',
+              border: (theme) => theme.palette.mode === 'dark' ? '1px solid #333' : 'none'
+            }}>
               <Typography variant="body2" color="text.secondary" align="center">
                 <strong>Demo Credentials:</strong><br />
                 Admin: admin@mobile.store / admin123<br />

@@ -196,12 +196,13 @@ const AdminPanel: React.FC = () => {
         <Modal open={open} onClose={handleClose}>
           <Box sx={{ 
             p: 4, 
-            backgroundColor: 'white', 
+            backgroundColor: (theme) => theme.palette.background.paper,
             maxWidth: '600px', 
             maxHeight: '80vh',
             margin: '50px auto', 
             borderRadius: 2,
-            overflow: 'auto'
+            overflow: 'auto',
+            border: (theme) => theme.palette.mode === 'dark' ? '1px solid #333' : 'none'
           }}>
             <Typography variant="h6" gutterBottom>
               Add New Mobile
